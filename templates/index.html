@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Face Recognition Access Control System - Secure biometric authentication using AI">
+    <title>Face ID Access Control</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">&#128274;</div>
+            </div>
+            <h1>Face ID Access Control</h1>
+            <p class="subtitle">Biometric authentication powered by MobileNetV2 AI</p>
+        </div>
+
+        <!-- Scanner Card -->
+        <div class="scanner-card">
+
+            <!-- Webcam -->
+            <div class="webcam-container" id="webcamContainer">
+                <video id="webcam-video" autoplay playsinline muted></video>
+
+                <!-- Scanner Overlay -->
+                <div class="scanner-overlay">
+                    <div class="scanner-corners">
+                        <div class="scanner-corner tl"></div>
+                        <div class="scanner-corner tr"></div>
+                        <div class="scanner-corner bl"></div>
+                        <div class="scanner-corner br"></div>
+                    </div>
+                    <div class="scan-line"></div>
+                </div>
+
+                <!-- Face Indicator -->
+                <div class="face-indicator" id="faceIndicator">
+                    Position your face in the frame
+                </div>
+            </div>
+
+            <!-- Status Badge -->
+            <div class="status-section">
+                <div class="status-badge idle" id="statusBadge">
+                    <div class="status-dot"></div>
+                    <span id="statusText">Ready to Scan</span>
+                </div>
+            </div>
+
+            <!-- Recognition Result (hidden initially) -->
+            <div class="recognition-result" id="recognitionResult">
+                <div class="result-icon" id="resultIcon"></div>
+                <div class="result-name" id="resultName"></div>
+                <div class="result-confidence" id="resultConfidence"></div>
+                <div class="confidence-bar">
+                    <div class="fill" id="confidenceFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btnScan" onclick="startScanning()">
+                    &#128247; Start Face Scan
+                </button>
+                <button class="btn btn-success" id="btnAccess" style="display:none" onclick="goToDashboard()">
+                    &#10003; Enter Dashboard
+                </button>
+                <button class="btn btn-outline" id="btnRetry" style="display:none" onclick="resetScanner()">
+                    &#8635; Retry
+                </button>
+            </div>
+
+            <!-- Info Cards -->
+            <div class="info-row">
+                <div class="info-card">
+                    <div class="label">Model</div>
+                    <div class="value accent" id="modelStatus">Loading...</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Classes</div>
+                    <div class="value success" id="classCount">-</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Threshold</div>
+                    <div class="value cyan" id="thresholdValue">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Canvas for Capture -->
+    <canvas id="captureCanvas" style="display:none"></canvas>
+
+    <script src="/static/js/scanner.js"></script>
+</body>
+</html>

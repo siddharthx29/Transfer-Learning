@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Dashboard - Authenticated via Face Recognition">
+    <title>Secure Dashboard | {{ user_name }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+
+        <!-- Navigation Bar -->
+        <nav class="dash-nav">
+            <div class="nav-left">
+                <div class="nav-logo">&#128274;</div>
+                <span class="nav-title">SecurePanel</span>
+            </div>
+            <div class="nav-right">
+                <div class="user-badge">
+                    <div class="user-avatar">{{ user_name[0] }}</div>
+                    <div class="user-info">
+                        <div class="name">{{ user_name }}</div>
+                        <div class="role">Verified User</div>
+                    </div>
+                </div>
+                <a href="/logout" class="btn-logout">&#9211; Logout</a>
+            </div>
+        </nav>
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <h2>Welcome back, {{ user_name }}!</h2>
+            <p>You have been authenticated via Face Recognition AI. Your identity has been verified with high
+                confidence.</p>
+            <div class="auth-details">
+                <div class="auth-detail">
+                    <span class="detail-icon">&#128100;</span>
+                    <span class="detail-label">Identity:</span>
+                    <span class="detail-value">{{ user_name }}</span>
+                </div>
+                <div class="auth-detail">
+                    <span class="detail-icon">&#128336;</span>
+                    <span class="detail-label">Login Time:</span>
+                    <span class="detail-value">{{ login_time }}</span>
+                </div>
+                <div class="auth-detail">
+                    <span class="detail-icon">&#127919;</span>
+                    <span class="detail-label">Confidence:</span>
+                    <span class="detail-value">{{ confidence }}%</span>
+                </div>
+                <div class="auth-detail">
+                    <span class="detail-icon">&#9989;</span>
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value" style="color: var(--success);">Authenticated</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="dash-grid">
+            <div class="dash-card">
+                <div class="card-header">
+                    <div class="card-icon purple">&#128274;</div>
+                    <div>
+                        <div class="card-title">Security Level</div>
+                        <div class="card-subtitle">Current access tier</div>
+                    </div>
+                </div>
+                <div class="stat-value purple">HIGH</div>
+                <div class="stat-label">Biometric authentication active</div>
+            </div>
+
+            <div class="dash-card">
+                <div class="card-header">
+                    <div class="card-icon green">&#128200;</div>
+                    <div>
+                        <div class="card-title">AI Confidence</div>
+                        <div class="card-subtitle">Recognition score</div>
+                    </div>
+                </div>
+                <div class="stat-value green">{{ confidence }}%</div>
+                <div class="stat-label">MobileNetV2 model prediction</div>
+            </div>
+
+            <div class="dash-card">
+                <div class="card-header">
+                    <div class="card-icon cyan">&#129504;</div>
+                    <div>
+                        <div class="card-title">AI Model</div>
+                        <div class="card-subtitle">Recognition engine</div>
+                    </div>
+                </div>
+                <div class="stat-value cyan" style="font-size: 1.4rem;">MobileNetV2</div>
+                <div class="stat-label">Transfer learning from ImageNet</div>
+            </div>
+
+            <div class="dash-card">
+                <div class="card-header">
+                    <div class="card-icon orange">&#128337;</div>
+                    <div>
+                        <div class="card-title">Session Duration</div>
+                        <div class="card-subtitle">Active session time</div>
+                    </div>
+                </div>
+                <div class="stat-value orange" id="sessionTimer">00:00</div>
+                <div class="stat-label">Session started at {{ login_time }}</div>
+            </div>
+        </div>
+
+        <!-- Access Log -->
+        <div class="access-log">
+            <div class="log-header">
+                <div class="log-title">&#128220; Access Log</div>
+            </div>
+            <div class="log-entries">
+                <div class="log-entry">
+                    <div class="log-status granted"></div>
+                    <div class="log-text"><strong>{{ user_name }}</strong> authenticated via Face Recognition</div>
+                    <div class="log-time">{{ login_time }}</div>
+                </div>
+                <div class="log-entry">
+                    <div class="log-status granted"></div>
+                    <div class="log-text">Identity verified with <strong>{{ confidence }}%</strong> confidence</div>
+                    <div class="log-time">{{ login_time }}</div>
+                </div>
+                <div class="log-entry">
+                    <div class="log-status granted"></div>
+                    <div class="log-text">Access granted to <strong>Secure Dashboard</strong></div>
+                    <div class="log-time">{{ login_time }}</div>
+                </div>
+                <div class="log-entry">
+                    <div class="log-status granted"></div>
+                    <div class="log-text">Session established for <strong>{{ user_name }}</strong></div>
+                    <div class="log-time">{{ login_time }}</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Session timer
+        const loginTime = new Date("{{ login_time }}");
+        const timerEl = document.getElementById("sessionTimer");
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = Math.floor((now - loginTime) / 1000);
+            const mins = Math.floor(diff / 60).toString().padStart(2, "0");
+            const secs = (diff % 60).toString().padStart(2, "0");
+            timerEl.textContent = `${mins}:${secs}`;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+
+</html>
